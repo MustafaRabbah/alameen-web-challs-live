@@ -16,6 +16,9 @@
     .row { margin:8px 0; font-size:14px; }
     .hidden { display:none; }
     .admin { margin-top:10px; border:1px dashed #3f6fae; border-radius:8px; padding:10px; background:#081428; }
+    input { width: 100%; margin: 5px 0 8px; padding: 9px; border:1px solid #3f679e; border-radius:8px; background:#09162b; color:#dbeafe; }
+    .msg { min-height: 20px; margin-top: 8px; font-size: 13px; color:#facc15; }
+    .btn-row { display:flex; gap:8px; flex-wrap:wrap; }
     @media (max-width:900px){ .grid{grid-template-columns:1fr;} }
   </style>
 </head>
@@ -42,8 +45,17 @@
       </div>
       <div class="card">
         <h3 style="margin-top:0">Actions</h3>
-        <p class="muted">Use browser tools to inspect how role toggles affect widgets.</p>
-        <button id="refreshBtn">Refresh Session View</button>
+        <p class="muted">Sign in as operations user to elevate role and unlock privileged widget.</p>
+        <label class="muted">Username</label>
+        <input id="u" autocomplete="off" placeholder="ops username">
+        <label class="muted">Password</label>
+        <input id="p" type="password" placeholder="password">
+        <div class="btn-row">
+          <button id="loginBtn">Sign In</button>
+          <button id="refreshBtn">Refresh</button>
+          <button id="logoutBtn">Reset Session</button>
+        </div>
+        <div id="msg" class="msg"></div>
       </div>
     </div>
   </div>

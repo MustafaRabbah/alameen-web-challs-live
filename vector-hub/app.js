@@ -1,4 +1,9 @@
 (() => {
+  const creds = {
+    user: "mustafa.ops",
+    pass: "Ops@2026!Vector"
+  };
+
   const defaultState = {
     user: "analyst.guest",
     role: "viewer",
@@ -40,8 +45,44 @@
     }
   }
 
+  function writeState(next) {
+    localStorage.setItem("vh_state", JSON.stringify(next));
+  }
+
+  function login() {
+    const user = document.getElementById("u").value.trim();
+    const pass = document.getElementById("p").value;
+    const msg = document.getElementById("msg");
+    if (user === creds.user && pass === creds.pass) {
+      const elevated = {
+        user,
+        role: "ops-admin",
+        featureFlags: ["dashboard", "alerts", "assets", "maintenance"]
+      };
+      writeState(elevated);
+      msg.style.color = "#34d399";
+      msg.textContent = "Authenticated. Role elevated to ops-admin.";
+      render();
+      return;
+    }
+    msg.style.color = "#facc15";
+    msg.textContent = "Invalid credentials.";
+  }
+
+  function logout() {
+    writeState(defaultState);
+    document.getElementById("u").value = "";
+    document.getElementById("p").value = "";
+    const msg = document.getElementById("msg");
+    msg.style.color = "#9fb6d8";
+    msg.textContent = "Session reset to viewer.";
+    render();
+  }
+
+  document.getElementById("loginBtn").addEventListener("click", login);
   document.getElementById("refreshBtn").addEventListener("click", render);
-  window.__vhDebug = { readState, render };
+  document.getElementById("logoutBtn").addEventListener("click", logout);
+  window.__vhDebug = { readState, render, login, logout };
   render();
 })();
 
