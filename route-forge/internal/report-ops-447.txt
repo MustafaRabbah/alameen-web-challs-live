@@ -1,0 +1,10 @@
+OPS-447 INTERNAL REPORT
+-----------------------
+Collector: static-route-audit
+Payload format: base64
+
+payload_b64=QVUtQ1N7TXVzdGFmYVJhYmJhaF9yb3V0ZV9jYXJ0b2dyYXBoZXJfbWFwfQ==
+
+Note:
+- Validate source from robots + sitemap + manifest before decoding.
+
