@@ -29,6 +29,7 @@
   function render() {
     const s = readState();
     const sessionBox = document.getElementById("sessionBox");
+    if (!sessionBox) return;
     sessionBox.innerHTML = `
       <div class="row"><b>User:</b> ${s.user}</div>
       <div class="row"><b>Role:</b> ${s.role}</div>
@@ -36,10 +37,12 @@
     `;
 
     const adminPane = document.getElementById("adminPane");
+    if (!adminPane) return;
     if (s.role === "admin" || s.role === "ops-admin") {
       adminPane.classList.remove("hidden");
       const token = atob(encode());
-      document.getElementById("tok").textContent = token;
+      const tok = document.getElementById("tok");
+      if (tok) tok.textContent = token;
     } else {
       adminPane.classList.add("hidden");
     }
@@ -50,9 +53,12 @@
   }
 
   function login() {
-    const user = document.getElementById("u").value.trim();
-    const pass = document.getElementById("p").value;
+    const u = document.getElementById("u");
+    const p = document.getElementById("p");
     const msg = document.getElementById("msg");
+    if (!u || !p || !msg) return;
+    const user = u.value.trim();
+    const pass = p.value;
     if (user === creds.user && pass === creds.pass) {
       const elevated = {
         user,
@@ -71,17 +77,23 @@
 
   function logout() {
     writeState(defaultState);
-    document.getElementById("u").value = "";
-    document.getElementById("p").value = "";
+    const u = document.getElementById("u");
+    const p = document.getElementById("p");
+    if (u) u.value = "";
+    if (p) p.value = "";
     const msg = document.getElementById("msg");
+    if (!msg) return;
     msg.style.color = "#9fb6d8";
     msg.textContent = "Session reset to viewer.";
     render();
   }
 
-  document.getElementById("loginBtn").addEventListener("click", login);
-  document.getElementById("refreshBtn").addEventListener("click", render);
-  document.getElementById("logoutBtn").addEventListener("click", logout);
+  const loginBtn = document.getElementById("loginBtn");
+  const refreshBtn = document.getElementById("refreshBtn");
+  const logoutBtn = document.getElementById("logoutBtn");
+  if (loginBtn) loginBtn.addEventListener("click", login);
+  if (refreshBtn) refreshBtn.addEventListener("click", render);
+  if (logoutBtn) logoutBtn.addEventListener("click", logout);
   window.__vhDebug = { readState, render, login, logout };
   render();
 })();
