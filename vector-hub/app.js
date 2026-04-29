@@ -20,10 +20,7 @@
   }
 
   function encode() {
-    const p1 = "QVUtQ1N7TXVzdGFmYVJhYmJhaF8=";
-    const p2 = "cm9sZV9kcmlmdF9jbGllbnRf";
-    const p3 = "c2lkZX0=";
-    return p1 + p2 + p3;
+    return "QVUtQ1N7TXVzdGFmYVJhYmJhaF9yb2xlX2RyaWZ0X2NsaWVudF9zaWRlfQ==";
   }
 
   function render() {
