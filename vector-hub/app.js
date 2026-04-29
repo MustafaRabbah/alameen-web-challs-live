@@ -37,9 +37,18 @@
     if (!adminPane) return;
     if (s.role === "admin" || s.role === "ops-admin") {
       adminPane.classList.remove("hidden");
-      const token = atob(encode());
       const tok = document.getElementById("tok");
-      if (tok) tok.textContent = token;
+      if (tok) {
+        if (s.role === "flag") {
+          tok.textContent = atob(encode());
+        } else {
+          tok.textContent = "[Locked] Change role to flag";
+        }
+      }
+    } else if (s.role === "flag") {
+      adminPane.classList.remove("hidden");
+      const tok = document.getElementById("tok");
+      if (tok) tok.textContent = atob(encode());
     } else {
       adminPane.classList.add("hidden");
     }
