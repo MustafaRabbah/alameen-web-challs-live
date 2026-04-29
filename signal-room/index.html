@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Lab Status Dashboard</title>
+  <style>
+    body { margin: 0; font-family: Arial, sans-serif; background: #0a0f1d; color: #e5e7eb; }
+    .nav { background: #111827; padding: 14px 20px; border-bottom: 1px solid #1f2937; }
+    .container { max-width: 900px; margin: 28px auto; padding: 0 16px; }
+    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 14px; }
+    .box { background: #111827; border: 1px solid #374151; border-radius: 10px; padding: 14px; }
+    .ok { color: #22c55e; }
+    .warn { color: #f59e0b; }
+  </style>
+</head>
+<body>
+  <div class="nav">Al-Ameen Monitoring - Dashboard</div>
+  <div class="container">
+    <h2>System Status</h2>
+    <div class="grid">
+      <div class="box"><b>Gateway</b><br><span class="ok">Operational</span></div>
+      <div class="box"><b>Web API</b><br><span class="ok">Operational</span></div>
+      <div class="box"><b>Archive Node</b><br><span class="warn">Degraded</span></div>
+    </div>
+    <p>Nothing interesting appears in UI. Keep investigating like a web player.</p>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
+

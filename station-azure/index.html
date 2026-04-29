@@ -1,0 +1,58 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Employee Portal - Profiles</title>
+  <style>
+    body { font-family: Inter, Arial, sans-serif; background: #f3f4f6; margin: 0; color: #111827; }
+    .top { background: #0b1220; color: #fff; padding: 14px 20px; }
+    .container { max-width: 860px; margin: 30px auto; padding: 0 16px; }
+    .card { background: #fff; border: 1px solid #d1d5db; border-radius: 10px; padding: 18px; }
+    input { width: 180px; padding: 10px; border: 1px solid #cbd5e1; border-radius: 8px; }
+    button { padding: 10px 14px; border: 0; border-radius: 8px; background: #1d4ed8; color: #fff; cursor: pointer; }
+    .profile { margin-top: 16px; padding: 12px; border-radius: 8px; background: #f8fafc; border: 1px solid #e2e8f0; }
+    .muted { color: #64748b; font-size: 14px; }
+  </style>
+</head>
+<body>
+  <div class="top">Al-Ameen Internal Employee Portal</div>
+  <div class="container">
+    <div class="card">
+      <h2>Profile Lookup</h2>
+      <p class="muted">Use your employee ID to view profile.</p>
+      <input id="pid" type="number" min="1" max="50" value="7">
+      <button id="btn">View Profile</button>
+      <div id="out" class="profile"></div>
+    </div>
+  </div>
+
+  <script>
+    const profiles = {
+      7:  { name: "Ali Hassan",   role: "HR",    note: "No sensitive data." },
+      11: { name: "Sara Nabil",   role: "IT",    note: "Routine maintenance logs." },
+      19: { name: "Mahdi Kareem", role: "Legal", note: "Contract archive access." },
+      26: { name: "Mustafa Rabbah", role: "Security Lead", note: "AU-CS{MustafaRabbah_idor_profile_26}" },
+      34: { name: "Rana Ali",     role: "Finance", note: "Quarterly report owner." }
+    };
+
+    function renderProfile(id) {
+      const p = profiles[id];
+      if (!p) {
+        out.innerHTML = "<b>Profile not found.</b><br><span class='muted'>Try another ID.</span>";
+        return;
+      }
+      out.innerHTML = `
+        <b>Employee ID:</b> ${id}<br>
+        <b>Name:</b> ${p.name}<br>
+        <b>Role:</b> ${p.role}<br>
+        <b>Internal Note:</b> ${p.note}
+      `;
+    }
+
+    btn.addEventListener("click", () => renderProfile(Number(pid.value)));
+    renderProfile(7);
+  </script>
+</body>
+</html>
+

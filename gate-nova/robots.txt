@@ -1,0 +1,6 @@
+User-agent: *
+Disallow: /admin/
+Disallow: /admin/index.html
+
+# Internal note: admin path should not be crawled.
+
