@@ -3,18 +3,93 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Public Site</title>
+  <title>Ameen Press & Media Center</title>
   <style>
-    body { font-family: Arial, sans-serif; margin: 0; background: #f8fafc; color: #0f172a; }
-    .hero { max-width: 850px; margin: 48px auto; background: #fff; border: 1px solid #cbd5e1; border-radius: 12px; padding: 22px; }
-    .muted { color: #64748b; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: #f1f5f9;
+      color: #0f172a;
+    }
+    .top {
+      background: #0f172a;
+      color: #e2e8f0;
+      padding: 12px 18px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; }
+    .wrap {
+      max-width: 1080px;
+      margin: 24px auto;
+      padding: 0 16px 28px;
+    }
+    .hero {
+      background: linear-gradient(130deg, #0f172a 0%, #1e293b 60%, #334155 100%);
+      color: #e2e8f0;
+      border-radius: 14px;
+      padding: 22px;
+      margin-bottom: 16px;
+    }
+    .hero p { color: #cbd5e1; max-width: 700px; }
+    .grid {
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+    }
+    .card {
+      background: #fff;
+      border: 1px solid #d1d5db;
+      border-radius: 12px;
+      padding: 14px;
+    }
+    .news { margin: 0; padding-left: 18px; }
+    .news li { margin: 8px 0; }
+    .muted { color: #64748b; font-size: 14px; }
+    .imgbox {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid #cbd5e1;
+      display: block;
+    }
+    @media (max-width: 900px) {
+      .grid { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="hero">
-    <h1>Al-Ameen Public Portal</h1>
-    <p>Welcome to the public information portal.</p>
-    <p class="muted">This site is monitored and indexed regularly.</p>
+  <div class="top">
+    <div class="brand">Ameen Press Center</div>
+    <div class="muted">Public Information Portal</div>
+  </div>
+
+  <div class="wrap">
+    <section class="hero">
+      <h1>Media & Public Statements</h1>
+      <p>
+        Official source for company statements, event announcements, and media resources.
+        This section is publicly accessible and periodically indexed for archival purposes.
+      </p>
+    </section>
+
+    <div class="grid">
+      <article class="card">
+        <h3>Recent Updates</h3>
+        <ul class="news">
+          <li>Operational resilience drill completed across HQ departments.</li>
+          <li>Security awareness week launched for university outreach.</li>
+          <li>Digital services quality score improved by 12% in Q1.</li>
+          <li>Regional SOC collaboration framework announced.</li>
+        </ul>
+        <p class="muted">For media contact: press@ameencorp.local</p>
+      </article>
+      <aside class="card">
+        <h3>Media Kit</h3>
+        <img class="imgbox" src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?auto=format&fit=crop&w=700&q=80" alt="Media room">
+        <p class="muted">Official branding assets and press handbook are available to approved partners.</p>
+      </aside>
+    </div>
   </div>
 </body>
 </html>

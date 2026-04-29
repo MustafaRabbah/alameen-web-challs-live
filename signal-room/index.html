@@ -3,28 +3,149 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Lab Status Dashboard</title>
+  <title>Ameen SOC - Operations Dashboard</title>
   <style>
-    body { margin: 0; font-family: Arial, sans-serif; background: #0a0f1d; color: #e5e7eb; }
-    .nav { background: #111827; padding: 14px 20px; border-bottom: 1px solid #1f2937; }
-    .container { max-width: 900px; margin: 28px auto; padding: 0 16px; }
-    .grid { display: grid; grid-template-columns: repeat(auto-fit,minmax(220px,1fr)); gap: 14px; }
-    .box { background: #111827; border: 1px solid #374151; border-radius: 10px; padding: 14px; }
-    .ok { color: #22c55e; }
-    .warn { color: #f59e0b; }
+    :root {
+      --bg: #071224;
+      --card: #0d1a31;
+      --line: #26466e;
+      --text: #d9e8ff;
+      --muted: #9fb6d8;
+      --ok: #34d399;
+      --warn: #fbbf24;
+      --danger: #f87171;
+      --accent: #38bdf8;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 20% 10%, #15315a 0%, transparent 35%),
+        radial-gradient(circle at 80% 20%, #31205b 0%, transparent 30%),
+        var(--bg);
+    }
+    .nav {
+      border-bottom: 1px solid #2d4d79;
+      background: rgba(8, 18, 34, 0.88);
+      backdrop-filter: blur(4px);
+    }
+    .nav-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 14px 16px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .brand { font-weight: 700; letter-spacing: 0.3px; }
+    .pill {
+      border: 1px solid #365b90;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      color: #b7d2ff;
+    }
+    .container { max-width: 1120px; margin: 22px auto; padding: 0 16px 24px; }
+    .stats {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(140px, 1fr));
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .card {
+      background: rgba(11, 21, 39, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      padding: 12px;
+    }
+    .card h4 { margin: 0 0 6px; font-size: 13px; color: #9ec9f7; }
+    .num { font-size: 24px; font-weight: 700; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1.45fr 1fr;
+      gap: 12px;
+    }
+    .table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 14px;
+    }
+    .table th, .table td {
+      text-align: left;
+      padding: 9px 8px;
+      border-bottom: 1px solid #223d63;
+    }
+    .table th { color: #9ec9f7; font-weight: 600; }
+    .ok { color: var(--ok); font-weight: 700; }
+    .warn { color: var(--warn); font-weight: 700; }
+    .danger { color: var(--danger); font-weight: 700; }
+    .timeline { list-style: none; margin: 0; padding: 0; }
+    .timeline li {
+      border-left: 2px solid #335684;
+      padding: 0 0 14px 12px;
+      margin-left: 6px;
+      color: #c8dbf7;
+      font-size: 14px;
+    }
+    .timeline small { display: block; color: var(--muted); margin-top: 3px; }
+    .footnote { margin-top: 12px; color: var(--muted); font-size: 13px; }
+    @media (max-width: 900px) {
+      .stats { grid-template-columns: repeat(2, minmax(120px, 1fr)); }
+      .layout { grid-template-columns: 1fr; }
+    }
   </style>
 </head>
 <body>
-  <div class="nav">Al-Ameen Monitoring - Dashboard</div>
-  <div class="container">
-    <h2>System Status</h2>
-    <div class="grid">
-      <div class="box"><b>Gateway</b><br><span class="ok">Operational</span></div>
-      <div class="box"><b>Web API</b><br><span class="ok">Operational</span></div>
-      <div class="box"><b>Archive Node</b><br><span class="warn">Degraded</span></div>
+  <div class="nav">
+    <div class="nav-inner">
+      <div class="brand">Ameen SOC - Signal Room</div>
+      <span class="pill">Region: iq-baghdad-1</span>
     </div>
-    <p>Nothing interesting appears in UI. Keep investigating like a web player.</p>
   </div>
+
+  <div class="container">
+    <div class="stats">
+      <div class="card"><h4>Open Alerts</h4><div class="num">18</div></div>
+      <div class="card"><h4>Blocked IPs</h4><div class="num">57</div></div>
+      <div class="card"><h4>Healthy Nodes</h4><div class="num">11/12</div></div>
+      <div class="card"><h4>Analyst On Shift</h4><div class="num">6</div></div>
+    </div>
+
+    <div class="layout">
+      <div class="card">
+        <h4>Service Health Matrix</h4>
+        <table class="table">
+          <thead>
+            <tr><th>Service</th><th>Zone</th><th>Latency</th><th>Status</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>Gateway</td><td>edge-1</td><td>18 ms</td><td class="ok">Operational</td></tr>
+            <tr><td>Web API</td><td>core-2</td><td>29 ms</td><td class="ok">Operational</td></tr>
+            <tr><td>Auth Service</td><td>core-1</td><td>34 ms</td><td class="warn">Degraded</td></tr>
+            <tr><td>Archive Node</td><td>storage-a</td><td>113 ms</td><td class="warn">Degraded</td></tr>
+            <tr><td>Threat Feed Sync</td><td>intel-1</td><td>--</td><td class="danger">Timeout</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="card">
+        <h4>Recent SOC Events</h4>
+        <ul class="timeline">
+          <li>Rule update pushed to WAF edge policy.<small>09:11 - by sec.ops.bot</small></li>
+          <li>Suspicious token burst isolated in sandbox lane.<small>09:18 - by analyst.sara</small></li>
+          <li>Archive node throughput fell below baseline.<small>09:26 - by monitor.agent</small></li>
+          <li>Debug telemetry packet retained for audit parsing.<small>09:31 - by ci.pipeline</small></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footnote">
+      Dashboard displays sanitized operational data only.
+    </div>
+  </div>
+
   <script src="./app.js"></script>
 </body>
 </html>

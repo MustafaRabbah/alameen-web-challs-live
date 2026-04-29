@@ -3,25 +3,89 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Admin Login</title>
+  <title>Ameen Admin Access</title>
   <style>
-    body { font-family: Arial, sans-serif; background: #0f172a; color: #e2e8f0; margin: 0; }
-    .box { width: 360px; margin: 90px auto; background: #111827; border: 1px solid #334155; border-radius: 12px; padding: 20px; }
-    label { display: block; margin-top: 8px; font-size: 14px; color: #cbd5e1; }
-    input { width: 100%; margin-top: 4px; padding: 10px; border: 1px solid #475569; border-radius: 8px; background: #0b1220; color: #fff; }
-    button { width: 100%; margin-top: 14px; padding: 10px; border: 0; border-radius: 8px; background: #2563eb; color: #fff; cursor: pointer; }
-    .msg { margin-top: 12px; min-height: 22px; color: #facc15; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      background: radial-gradient(circle at 20% 20%, #16325c 0%, transparent 30%), #0b1325;
+      color: #dbeafe;
+    }
+    .shell {
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+      padding: 20px;
+    }
+    .box {
+      width: 420px;
+      max-width: 95vw;
+      background: rgba(10, 20, 38, 0.92);
+      border: 1px solid #33537f;
+      border-radius: 14px;
+      padding: 22px;
+      box-shadow: 0 18px 36px rgba(0, 0, 0, 0.4);
+    }
+    .head {
+      display: flex;
+      gap: 12px;
+      align-items: center;
+      margin-bottom: 10px;
+    }
+    .head img {
+      width: 46px;
+      height: 46px;
+      border-radius: 10px;
+      border: 1px solid #4d74a8;
+    }
+    h2 { margin: 0; font-size: 20px; }
+    .muted { color: #9fb6d8; font-size: 13px; margin-bottom: 12px; }
+    label { display: block; margin-top: 10px; font-size: 14px; color: #c7dcff; }
+    input {
+      width: 100%;
+      margin-top: 5px;
+      padding: 10px;
+      border: 1px solid #476a9b;
+      border-radius: 8px;
+      background: #091325;
+      color: #fff;
+    }
+    button {
+      width: 100%;
+      margin-top: 14px;
+      padding: 11px;
+      border: 0;
+      border-radius: 8px;
+      background: linear-gradient(135deg, #22c55e, #0ea5e9);
+      color: #031322;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    .msg {
+      margin-top: 12px;
+      min-height: 22px;
+      color: #facc15;
+      font-size: 14px;
+    }
   </style>
 </head>
 <body>
-  <div class="box">
-    <h2>Admin Panel Login</h2>
-    <label>Username</label>
-    <input id="u" autocomplete="off">
-    <label>Password</label>
-    <input id="p" type="password">
-    <button id="loginBtn">Login</button>
-    <div id="msg" class="msg"></div>
+  <div class="shell">
+    <div class="box">
+      <div class="head">
+        <img src="https://ui-avatars.com/api/?name=Ameen+Admin&background=112b50&color=fff&size=128" alt="Admin">
+        <div>
+          <h2>Secure Admin Access</h2>
+          <div class="muted">Restricted to authorized operations team only</div>
+        </div>
+      </div>
+      <label>Username</label>
+      <input id="u" autocomplete="off" placeholder="e.g. ops.admin">
+      <label>Password</label>
+      <input id="p" type="password" placeholder="Enter your password">
+      <button id="loginBtn">Authenticate</button>
+      <div id="msg" class="msg"></div>
+    </div>
   </div>
   <script src="../assets/auth.js"></script>
 </body>
