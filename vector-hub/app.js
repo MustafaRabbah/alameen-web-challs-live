@@ -19,8 +19,18 @@
     catch { return defaultState; }
   }
 
-  function encode() {
-    return "QVUtQ1N7TXVzdGFmYVJhYmJhaF9yb2xlX2RyaWZ0X2NsaWVudF9zaWRlfQ==";
+  function extractArtifact() {
+    const src = [
+      55, 29, 23, 44, 35, 8, 13, 71, 67, 70, 87, 16, 41, 104, 14,
+      18, 17, 33, 90, 111, 64, 89, 26, 45, 101, 11, 2, 26, 38, 70,
+      111, 81, 90, 31, 45, 84, 27, 47, 0, 41, 86, 85, 79
+    ];
+    const k = "vH:ops@2026";
+    let out = "";
+    for (let i = 0; i < src.length; i++) {
+      out += String.fromCharCode(src[i] ^ k.charCodeAt(i % k.length));
+    }
+    return out;
   }
 
   function render() {
@@ -40,15 +50,15 @@
       const tok = document.getElementById("tok");
       if (tok) {
         if (s.role === "flag") {
-          tok.textContent = atob(encode());
+          tok.textContent = extractArtifact();
         } else {
-          tok.textContent = "[Locked] Change role to flag";
+          tok.textContent = "[LOCKED]";
         }
       }
     } else if (s.role === "flag") {
       adminPane.classList.remove("hidden");
       const tok = document.getElementById("tok");
-      if (tok) tok.textContent = atob(encode());
+      if (tok) tok.textContent = extractArtifact();
     } else {
       adminPane.classList.add("hidden");
     }
