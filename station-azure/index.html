@@ -3,15 +3,15 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Ameen Corp - Team Directory</title>
+  <title>Ameen Corp - Employee Directory</title>
   <style>
     :root {
-      --bg: #060f1f;
-      --card: #0f1b31;
-      --line: #1f355c;
+      --bg: #050d1b;
+      --card: #0d1a30;
+      --line: #29456d;
       --text: #dbe8ff;
       --muted: #98a9c7;
-      --primary: #39bdf8;
+      --primary: #38bdf8;
       --ok: #34d399;
       --warn: #fbbf24;
     }
@@ -26,12 +26,12 @@
       color: var(--text);
     }
     .top {
-      border-bottom: 1px solid #25406c;
-      background: rgba(8, 18, 36, 0.9);
+      border-bottom: 1px solid #2c4b78;
+      background: rgba(8, 18, 36, 0.92);
       backdrop-filter: blur(4px);
     }
     .top-inner {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 0 auto;
       padding: 14px 16px;
       display: flex;
@@ -47,9 +47,30 @@
       padding: 4px 10px;
     }
     .container {
-      max-width: 1120px;
+      max-width: 1200px;
       margin: 24px auto;
       padding: 0 16px 30px;
+    }
+    .hero {
+      margin-bottom: 14px;
+      border: 1px solid var(--line);
+      border-radius: 12px;
+      overflow: hidden;
+      background: rgba(11, 22, 42, 0.92);
+    }
+    .hero img {
+      width: 100%;
+      height: 190px;
+      object-fit: cover;
+      border-bottom: 1px solid #355a8f;
+      display: block;
+    }
+    .hero-copy {
+      padding: 14px 16px;
+    }
+    .hero-copy h2 {
+      margin: 0 0 8px;
+      font-size: 22px;
     }
     .lookup {
       background: rgba(11, 22, 42, 0.9);
@@ -80,6 +101,11 @@
       cursor: pointer;
     }
     .muted { color: var(--muted); font-size: 14px; }
+    .layout {
+      display: grid;
+      grid-template-columns: 1fr 280px;
+      gap: 12px;
+    }
     .profile {
       background: rgba(11, 22, 42, 0.9);
       border: 1px solid var(--line);
@@ -87,6 +113,30 @@
       overflow: hidden;
       min-height: 280px;
     }
+    .directory {
+      background: rgba(11, 22, 42, 0.9);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+      max-height: 760px;
+      overflow: auto;
+    }
+    .directory h4 {
+      margin: 0 0 10px;
+      color: #9ed2ff;
+      font-size: 15px;
+    }
+    .dir-item {
+      border: 1px solid #2d4e80;
+      border-radius: 8px;
+      padding: 8px;
+      margin-bottom: 8px;
+      background: rgba(8, 16, 31, 0.68);
+      cursor: pointer;
+      transition: 0.15s ease;
+      font-size: 13px;
+    }
+    .dir-item:hover { border-color: #4e79b5; transform: translateY(-1px); }
     .hero {
       background: linear-gradient(130deg, #17325b 0%, #0f2250 55%, #2b1450 100%);
       border-bottom: 1px solid #345485;
@@ -113,8 +163,8 @@
       font-size: 12px;
       font-weight: 700;
     }
-    .status-ok { background: rgba(52, 211, 153, 0.14); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.4);}
-    .status-warn { background: rgba(251, 191, 36, 0.14); color: var(--warn); border: 1px solid rgba(251, 191, 36, 0.45);}
+    .status-ok { background: rgba(52, 211, 153, 0.14); color: var(--ok); border: 1px solid rgba(52, 211, 153, 0.4); }
+    .status-warn { background: rgba(251, 191, 36, 0.14); color: var(--warn); border: 1px solid rgba(251, 191, 36, 0.45); }
     .grid {
       display: grid;
       grid-template-columns: 1fr 1fr;
@@ -149,6 +199,7 @@
       font-size: 14px;
     }
     @media (max-width: 900px) {
+      .layout { grid-template-columns: 1fr; }
       .grid { grid-template-columns: 1fr; }
     }
   </style>
@@ -162,13 +213,30 @@
   </div>
 
   <div class="container">
+    <section class="hero">
+      <img src="https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1400&q=80" alt="SOC office">
+      <div class="hero-copy">
+        <h2>Enterprise Employee Directory</h2>
+        <div class="muted">
+          Internal profile service used by HR, IT, and Security teams.
+          Records are indexed by numeric employee ID.
+        </div>
+      </div>
+    </section>
+
     <div class="lookup">
       <div class="muted">Query employee profile by numeric ID (1-50)</div>
       <input id="pid" type="number" min="1" max="50" value="7">
       <button id="btn">Load Profile</button>
     </div>
 
-    <div id="out" class="profile"></div>
+    <div class="layout">
+      <div id="out" class="profile"></div>
+      <aside class="directory">
+        <h4>Quick Directory</h4>
+        <div id="dirList"></div>
+      </aside>
+    </div>
   </div>
 
   <script>
@@ -253,6 +321,60 @@
       }
     };
 
+    const firstNames = [
+      "Ahmed", "Hussein", "Omar", "Haider", "Yasir", "Mohanad", "Sajad", "Zain",
+      "Noor", "Sara", "Rasha", "Mariam", "Dalia", "Fatima", "Rami", "Karrar"
+    ];
+    const lastNames = [
+      "Alwan", "Nasser", "Kadhim", "Salman", "Jabbar", "Nabil", "Mahmoud", "Hadi",
+      "Abbas", "Qasim", "Saleh", "Hamid", "Rahim", "Saeed", "Karim", "Taher"
+    ];
+    const roles = [
+      "Network Engineer", "SOC Analyst", "Data Steward", "IT Support Engineer",
+      "Compliance Assistant", "Business Systems Coordinator", "Procurement Analyst",
+      "Security Operations Analyst", "Helpdesk Specialist", "Cloud Operations Engineer"
+    ];
+    const teams = [
+      "IT Services", "Security Operations", "Finance", "Legal Affairs", "Procurement", "Data Office"
+    ];
+    const certPool = ["CCNA", "Security+", "ITIL", "AZ-900", "Linux Ops", "DFF", "CAPT", "NAC"];
+
+    function buildAutoProfile(id) {
+      const fn = firstNames[id % firstNames.length];
+      const ln = lastNames[(id * 3) % lastNames.length];
+      const role = roles[(id * 5) % roles.length];
+      const team = teams[(id * 7) % teams.length];
+      const certs = [
+        certPool[id % certPool.length],
+        certPool[(id + 2) % certPool.length]
+      ];
+      const active = (id % 8) !== 0;
+      return {
+        name: `${fn} ${ln}`,
+        role,
+        team,
+        status: active ? "Active" : "On Leave",
+        office: `Baghdad HQ - Floor ${(id % 5) + 1}`,
+        email: `${fn.toLowerCase()}.${ln.toLowerCase()}@ameencorp.local`,
+        phone: `+964-77${(id % 10)}-${(100000 + id * 713).toString().slice(0, 6)}`,
+        certs,
+        achievements: [
+          `Completed internal process improvement cycle #${100 + id}`,
+          `Contributed to quarterly department KPI review`
+        ],
+        activity: [
+          `Ticket #${8200 + id} - ${active ? "closed" : "pending manager review"}`,
+          `Monthly sync with ${team} team - logged`
+        ],
+        avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(fn + " " + ln)}&background=11345f&color=fff&size=256`,
+        confidential: "General employee profile. No restricted security memo."
+      };
+    }
+
+    for (let i = 1; i <= 50; i++) {
+      if (!profiles[i]) profiles[i] = buildAutoProfile(i);
+    }
+
     function renderProfile(id) {
       const p = profiles[id];
       if (!p) {
@@ -282,7 +404,7 @@
         <div class="grid">
           <div class="panel">
             <h4>Identity & Contact</h4>
-            <div class="kv"><b>Employee ID:</b> ${id}</div>
+            <div class="kv"><b>Employee ID:</b> ${String(id).padStart(3, "0")}</div>
             <div class="kv"><b>Team:</b> ${p.team}</div>
             <div class="kv"><b>Office:</b> ${p.office}</div>
             <div class="kv"><b>Email:</b> ${p.email}</div>
@@ -311,7 +433,23 @@
       `;
     }
 
+    function buildDirectory() {
+      const list = document.getElementById("dirList");
+      for (let i = 1; i <= 50; i++) {
+        const p = profiles[i];
+        const div = document.createElement("div");
+        div.className = "dir-item";
+        div.innerHTML = `<b>${String(i).padStart(3, "0")}</b> - ${p.name}<br><span class="muted">${p.team}</span>`;
+        div.addEventListener("click", () => {
+          pid.value = i;
+          renderProfile(i);
+        });
+        list.appendChild(div);
+      }
+    }
+
     btn.addEventListener("click", () => renderProfile(Number(pid.value)));
+    buildDirectory();
     renderProfile(7);
   </script>
 </body>
